@@ -1,0 +1,14 @@
+# Java / Maven
+backend/target/
+backend/data/
+*.class
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+backend/.env
+.env
+# IDE
+.idea/
+*.iml
+.vscode/

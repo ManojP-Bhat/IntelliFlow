@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover lets the app use the full screen on phones with a notch; the CSS keeps content clear of it -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IntelliFlow – Learn code &amp; algorithms</title>
+    <meta name="description" content="Review your Java, Python or C++ code, understand its complexity and learn the algorithm behind it." />
+    <meta name="theme-color" content="#4338ca" />
+    <script>
+      // Light / dark mode saved on this device (default: light). Runs before the page draws.
+      (function () {
+        var t = 'light';
+        try { t = localStorage.getItem('intelliflow_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1424');
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="IntelliFlow" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style>
+      /* shown for a moment while the app loads, so slow phones never see a blank white page */
+      #boot { min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; color: #5b647a; background: #f3f5fa; }
+      html[data-theme="dark"] body { background: #0f1424; }
+      html[data-theme="dark"] #boot { color: #9aa4bd; background: #0f1424; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot">Loading IntelliFlow…</div></div>
+    <noscript>IntelliFlow needs JavaScript. Please enable it in your browser.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

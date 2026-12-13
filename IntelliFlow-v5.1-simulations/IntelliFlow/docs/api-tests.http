@@ -1,0 +1,95 @@
+### IntelliJ HTTP Client file: open it and click the green ▶ next to a request.
+### Backend must be running on http://localhost:8080
+
+### Health check
+GET http://localhost:8080/api/health
+
+### Supported languages
+GET http://localhost:8080/api/languages
+
+### Analyze Java code (works without login; not saved)
+POST http://localhost:8080/api/reviews/analyze
+Content-Type: application/json
+
+{
+  "language": "JAVA",
+  "problemTitle": "Binary Search",
+  "code": "public class Main {\n  static int search(int[] a, int t) {\n    if (a == null || a.length == 0) return -1;\n    int low = 0, high = a.length - 1;\n    while (low <= high) {\n      int mid = low + (high - low) / 2;\n      if (a[mid] == t) return mid;\n      else if (a[mid] < t) low = mid + 1;\n      else high = mid - 1;\n    }\n    return -1;\n  }\n}"
+}
+
+### Error case: empty code  -> {"success":false,"message":"Code cannot be empty."}
+POST http://localhost:8080/api/reviews/analyze
+Content-Type: application/json
+
+{ "language": "JAVA", "code": "" }
+
+### Error case: unsupported language
+POST http://localhost:8080/api/reviews/analyze
+Content-Type: application/json
+
+{ "language": "RUBY", "code": "puts 1" }
+
+### Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{ "name": "Test Student", "email": "student@example.com", "password": "secret123" }
+
+### Login (copy the "token" from the response into the Authorization lines below)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "student@example.com", "password": "secret123" }
+
+### My reviews (needs login token)
+GET http://localhost:8080/api/reviews
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### One review
+GET http://localhost:8080/api/reviews/1
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### Dashboard
+GET http://localhost:8080/api/dashboard
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### Learning content
+GET http://localhost:8080/api/learning/Binary%20Search
+
+### Chart data
+GET http://localhost:8080/api/charts/growth
+
+###
+GET http://localhost:8080/api/charts/compare?algorithms=Bubble%20Sort,Merge%20Sort,Quick%20Sort
+
+
+### ---------------- AI Doubt Assistant ----------------
+### Assistant status (is the optional AI mode on?)
+GET http://localhost:8080/api/assistant/status
+
+### Ask a general doubt (works without an AI key)
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{ "question": "Explain binary search with an example" }
+
+### Ask about your own review (context = the review the student is looking at)
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{
+  "question": "Why is my time complexity O(n log n)?",
+  "context": {
+    "type": "review", "language": "JAVA", "score": 87,
+    "timeComplexity": "O(n log n)", "spaceComplexity": "O(n)",
+    "timeReason": "A built-in sort is used, and sorting costs O(n log n).",
+    "spaceReason": "A list that can grow with the input is created.",
+    "patterns": ["Sorting"], "issues": [], "suggestions": []
+  }
+}
+
+### Error case: empty question -> 400 "Please type your question."
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{ "question": "   " }
